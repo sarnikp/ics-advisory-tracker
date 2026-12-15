@@ -1,0 +1,17 @@
+asset_id,name,vendor,model,part_number,firmware,ip,zone,site,criticality,internet_exposed,owner
+PLC-101,Boiler 1 master PLC,Siemens,SIMATIC S7-1200 CPU 1214C DC/DC/DC,6ES7214-1AG40-0XB0,V4.6.1,10.20.1.11,Level 1,North Plant,high,no,Controls Eng
+PLC-102,Boiler 2 master PLC,Siemens,SIMATIC S7-1200 CPU 1214C DC/DC/DC,6ES7214-1AG40-0XB0,V4.7,10.20.1.12,Level 1,North Plant,high,no,Controls Eng
+PLC-201,Packaging line PLC,AutomationDirect,CLICK PLUS C2-x CPU,,3.60,10.30.1.21,Level 1,North Plant,medium,no,Packaging
+RTR-001,Remote access router,Siemens,SCALANCE M874-3,6GK5874-3AA00-2AA2,8.1,203.0.113.10,DMZ,North Plant,high,yes,IT/OT Network
+GW-001,EtherNet/IP NAT gateway,Allen-Bradley,1783-NATR,,1.006,10.20.0.5,Level 2,North Plant,medium,no,Controls Eng
+HMI-01,Operator HMI line 1,Schneider Electric,Pro-face HMI with Pro-face BLUE runtime,,4.0,10.20.2.31,Level 2,North Plant,medium,no,Operations
+SCADA-01,SCADA server,Rockwell Automation,FactoryTalk View SE,,v12.0,10.40.0.10,Level 3,North Plant,critical,no,Operations
+EWS-01,Engineering workstation,Rockwell Automation,Studio 5000 Logix Designer,,V34.02,10.40.0.20,Level 3,North Plant,high,no,Controls Eng
+EWS-02,Unitronics engineering laptop,Unitronics,VisiLogic,,9.8.65,10.40.0.21,Level 3,South Plant,medium,no,Maintenance
+EWS-03,Siemens tooling PC,Siemens,Siemens Software Center,,4.0.2,10.40.0.22,Level 3,North Plant,medium,no,Controls Eng
+MTR-01,Main incomer power meter,Schneider Electric,PowerLogic PM5340,,2.3.5,10.50.0.40,Level 1,Substation A,high,no,Electrical
+MTR-02,Feeder 3 power meter,Schneider Electric,PowerLogic PM5340,,2.4.0,10.50.0.41,Level 1,Substation A,low,no,Electrical
+RTU-01,Substation RTU,Hitachi Energy,RTU500 series CMU Firmware,,13.2.3,10.50.0.10,Level 2,Substation A,critical,no,Electrical
+GC-01,Gas chromatograph,Emerson,Rosemount GC700XA,,4.1.5,10.60.0.70,Level 1,South Plant,high,no,Analyzers
+FW-EDGE,Site edge router,MikroTik,RouterOS,,,198.51.100.4,DMZ,South Plant,high,yes,IT/OT Network
+HIST-01,Process historian,AVEVA,PI Server,,2023 SP1,10.40.0.30,Level 3,North Plant,high,no,Operations

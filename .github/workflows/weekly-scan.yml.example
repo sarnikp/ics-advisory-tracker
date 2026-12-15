@@ -1,0 +1,33 @@
+# Copy to .github/workflows/weekly-scan.yml in a PRIVATE repo that holds your
+# real inventory. Re-syncs CISA advisories every Monday and fails the job when
+# a P1 finding appears, so you get a notification.
+name: Weekly ICS advisory scan
+
+on:
+  schedule:
+    - cron: "0 7 * * 1"
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install git+https://github.com/sarnikp/ics-advisory-tracker
+      - uses: actions/cache@v4
+        with:
+          path: .iat-data
+          key: iat-data-${{ github.run_id }}
+          restore-keys: iat-data-
+      - run: ics-advisory-tracker sync --since 2020-01-01
+      - run: |
+          ics-advisory-tracker scan inventory.csv --fetch-epss \
+            -o reports/report.html -o reports/report.md --fail-on P1
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ics-advisory-report
+          path: reports/
