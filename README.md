@@ -113,12 +113,32 @@ against aliases, so most exports work as they are:
 
 See [`samples/inventory.csv`](samples/inventory.csv) for a fictional 16-asset plant.
 
+When a field has several matching columns, each row uses the first non-empty one, and every model-like column
+(`model`, `product_name`, ...) is tried during matching. So `model = BMX P34 2020` and `product_name = Modicon M340`
+both get a chance to match an advisory. List values in JSON are joined with `;`.
+
+### Using passive discovery output
+
+The `assets.csv` / `inventory.json` written by
+[ot-asset-inventory](https://github.com/sarnikp/ot-asset-inventory) loads with no conversion:
+
+```bash
+ot-asset-inventory ...                      # produces assets.csv from a capture
+ics-advisory-tracker scan assets.csv -o report.html
+```
+
+Its `part_number` (Siemens MLFB), `firmware`, `purdue_level` (`L1 (inferred)`) and `name` columns are used directly.
+Passive capture cannot tell criticality or internet exposure, so those default to `medium` / `no`. Add the columns
+yourself to sharpen the ranking. Devices the capture could not identify (no vendor and no model) are skipped.
+[`samples/ot-asset-inventory-export.csv`](samples/ot-asset-inventory-export.csv) is an example export used in the tests.
+
 ## How matching works
 
 1. **Vendor gate.** Names are normalised (`Siemens AG` = `Siemens`, `Allen-Bradley` = `Rockwell Automation`,
    `Mitsubishi Electric Corporation` = `Mitsubishi Electric`). Products are only compared when vendors agree.
 2. **Product match**, strongest first:
    - `part_number`: the asset's order number (e.g. Siemens MLFB `6ES7214-1AG40-0XB0`) appears in the CSAF product name
+   - `catalog_number`: a catalogue-number-like token in the model (e.g. `1769-L33ER`) appears in the product name
    - `exact`: normalised model equals the advisory's product name
    - `contains`: one name contains the other (`Rosemount GC700XA` ~ `GC700XA`), minimum 4 characters
    - `tokens`: all significant tokens of the advisory name appear in the model, or Jaccard overlap >= 0.75

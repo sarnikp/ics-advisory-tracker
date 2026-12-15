@@ -1,6 +1,6 @@
 # ICS advisory exposure report
 
-Generated 2026-12-15T14:19:31Z from 14 CISA ICS advisories and 16 inventory assets.
+Generated 2026-12-15T14:30:41Z from 14 CISA ICS advisories and 16 inventory assets.
 
 **26 findings** on **13 assets** (26 unique CVEs, 2 in CISA KEV, 0 need version verification).
 
@@ -19,7 +19,7 @@ Generated 2026-12-15T14:19:31Z from 14 CISA ICS advisories and 16 inventory asse
 | P1 | 73.1 | EWS-03 Siemens tooling PC | Siemens Software Center 4.0.2 | [ICSA-26-295-03](https://www.cisa.gov/news-events/ics-advisories/icsa-26-295-03) | CVE-2026-110936 | 6.7 | yes | 0.412 | see advisory | exact |
 | P1 | 73.0 | GC-01 Gas chromatograph | Rosemount GC700XA 4.1.5 | [ICSA-24-030-01](https://www.cisa.gov/news-events/ics-advisories/icsa-24-030-01) | CVE-2023-46687 | 9.8 |  | 0.010 | see advisory | contains |
 | P2 | 60.0 | SCADA-01 SCADA server | FactoryTalk View SE v12.0 | [ICSA-24-165-16](https://www.cisa.gov/news-events/ics-advisories/icsa-24-165-16) | CVE-2024-37367 | 8.6 |  |  | see advisory | exact |
-| P2 | 58.1 | GW-001 EtherNet/IP NAT gateway | 1783-NATR 1.006 | [ICSA-25-294-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-294-01) | CVE-2025-7328 | 10.0 |  | 0.003 | see advisory | exact |
+| P2 | 58.1 | GW-001 EtherNet/IP NAT gateway | 1783-NATR 1.006 | [ICSA-25-294-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-294-01) | CVE-2025-7328 | 10.0 |  | 0.003 | see advisory | catalog_number |
 | P2 | 51.2 | RTU-01 Substation RTU | RTU500 series CMU Firmware 13.2.3 | [ICSA-24-116-01](https://www.cisa.gov/news-events/ics-advisories/icsa-24-116-01) | CVE-2024-1531 | 8.2 |  |  | see advisory | exact |
 | P3 | 49.9 | HMI-01 Operator HMI line 1 | Pro-face HMI with Pro-face BLUE runtime 4.0 | [ICSA-25-010-02](https://www.cisa.gov/news-events/ics-advisories/icsa-25-010-02) | CVE-2024-11999 | 8.8 |  | 0.001 | see advisory | exact |
 | P3 | 49.8 | GC-01 Gas chromatograph | Rosemount GC700XA 4.1.5 | [ICSA-24-030-01](https://www.cisa.gov/news-events/ics-advisories/icsa-24-030-01) | CVE-2023-51761 | 8.3 |  |  | see advisory | contains |
@@ -28,12 +28,12 @@ Generated 2026-12-15T14:19:31Z from 14 CISA ICS advisories and 16 inventory asse
 | P3 | 45.7 | PLC-101 Boiler 1 master PLC | SIMATIC S7-1200 CPU 1214C DC/DC/DC V4.6.1 | [ICSA-25-021-02](https://www.cisa.gov/news-events/ics-advisories/icsa-25-021-02) | CVE-2024-47100 | 7.1 |  | 0.001 | see advisory | part_number |
 | P3 | 45.0 | MTR-01 Main incomer power meter | PowerLogic PM5340 2.3.5 | [ICSA-24-326-06](https://www.cisa.gov/news-events/ics-advisories/icsa-24-326-06) | CVE-2024-9409 | 7.5 |  |  | 2.4.0 | exact |
 | P3 | 42.5 | RTU-01 Substation RTU | RTU500 series CMU Firmware 13.2.3 | [ICSA-24-116-01](https://www.cisa.gov/news-events/ics-advisories/icsa-24-116-01) | CVE-2024-1532 | 6.8 |  |  | see advisory | exact |
-| P3 | 42.0 | GW-001 EtherNet/IP NAT gateway | 1783-NATR 1.006 | [ICSA-25-294-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-294-01) | CVE-2025-7329 | 8.4 |  |  | see advisory | exact |
+| P3 | 42.0 | GW-001 EtherNet/IP NAT gateway | 1783-NATR 1.006 | [ICSA-25-294-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-294-01) | CVE-2025-7329 | 8.4 |  |  | see advisory | catalog_number |
 | P3 | 41.5 | PLC-201 Packaging line PLC | CLICK PLUS C2-x CPU 3.60 | [ICSA-25-266-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-266-01) | CVE-2025-55069 | 8.3 |  |  | see advisory | contains |
 | P3 | 41.5 | PLC-201 Packaging line PLC | CLICK PLUS C2-x CPU 3.60 | [ICSA-25-266-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-266-01) | CVE-2025-59484 | 8.3 |  |  | see advisory | contains |
 | P3 | 41.4 | GC-01 Gas chromatograph | Rosemount GC700XA 4.1.5 | [ICSA-24-030-01](https://www.cisa.gov/news-events/ics-advisories/icsa-24-030-01) | CVE-2023-43609 | 6.9 |  |  | see advisory | contains |
 | P3 | 41.4 | GC-01 Gas chromatograph | Rosemount GC700XA 4.1.5 | [ICSA-24-030-01](https://www.cisa.gov/news-events/ics-advisories/icsa-24-030-01) | CVE-2023-49716 | 6.9 |  |  | see advisory | contains |
-| P3 | 40.0 | GW-001 EtherNet/IP NAT gateway | 1783-NATR 1.006 | [ICSA-25-294-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-294-01) | CVE-2025-7330 | 8.0 |  |  | see advisory | exact |
+| P3 | 40.0 | GW-001 EtherNet/IP NAT gateway | 1783-NATR 1.006 | [ICSA-25-294-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-294-01) | CVE-2025-7330 | 8.0 |  |  | see advisory | catalog_number |
 | P3 | 39.0 | EWS-01 Engineering workstation | Studio 5000 Logix Designer V34.02 | [ICSA-26-202-10](https://www.cisa.gov/news-events/ics-advisories/icsa-26-202-10) | CVE-2026-9128 | 7.5 |  |  | see advisory | exact |
 | P3 | 34.2 | EWS-01 Engineering workstation | Studio 5000 Logix Designer V34.02 | [ICSA-26-202-10](https://www.cisa.gov/news-events/ics-advisories/icsa-26-202-10) | CVE-2026-9108 | 6.7 |  |  | see advisory | exact |
 | P3 | 34.0 | PLC-201 Packaging line PLC | CLICK PLUS C2-x CPU 3.60 | [ICSA-25-266-01](https://www.cisa.gov/news-events/ics-advisories/icsa-25-266-01) | CVE-2025-55038 | 6.8 |  |  | see advisory | contains |

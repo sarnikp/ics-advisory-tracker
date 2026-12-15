@@ -86,6 +86,7 @@ _STOP = {
     "runtime",
 }
 
+_CATALOG_RE = re.compile(r"[a-z0-9]+(?:[-/][a-z0-9]+)+")
 _PAREN_RE = re.compile(r"\(([^)]*)\)")
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
@@ -133,6 +134,16 @@ class ProductMatch:
 
 
 def match_product(asset: Asset, product: Product) -> ProductMatch | None:
+    """Best match between the product and any of the asset's model names."""
+    best = None
+    for model in asset.models or [""]:
+        m = _match_one(asset, model, product)
+        if m and (best is None or m.strength > best.strength):
+            best = m
+    return best
+
+
+def _match_one(asset: Asset, model_full: str, product: Product) -> ProductMatch | None:
     if asset.vendor and product.vendor and not vendors_match(asset.vendor, product.vendor):
         return None
     if not asset.vendor and not product.vendor:
@@ -144,8 +155,14 @@ def match_product(asset: Asset, product: Product) -> ProductMatch | None:
         if len(pn) >= 5 and pn in haystack:
             return ProductMatch("part_number", 4)
 
+    # Catalogue-number-like tokens in the model string, e.g. "1769-L33ER/A".
+    for tok in _CATALOG_RE.findall(model_full.lower()):
+        for part in (tok, tok.split("/")[0]):
+            c = compact(part)
+            if len(c) >= 8 and any(ch.isdigit() for ch in c) and any(ch.isalpha() for ch in c) and c in haystack:
+                return ProductMatch("catalog_number", 3)
+
     label = _product_label(product)
-    model_full = asset.model
     if not model_full:
         return None
     cl, cm = compact(label), compact(model_full)

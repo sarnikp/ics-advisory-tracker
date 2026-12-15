@@ -93,3 +93,14 @@ def test_unknown_version_is_unverified():
     findings = match_assets(adv_assets, [adv])
     assert findings and all(f.version_status == "unverified" for f in findings)
     assert match_assets(adv_assets, [adv], include_unverified=False) == []
+
+
+def test_matches_ot_asset_inventory_export(samples):
+    assets = {a.asset_id: a for a in load_inventory(samples / "ot-asset-inventory-export.csv")}
+    s7 = _product("Siemens", "SIMATIC S7-300 CPU 315-2 PN/DP (6ES7315-2EH14-0AB0)", "<V3.2.19")
+    assert match_product(assets["10.10.30.10"], s7).method == "part_number"
+    m340 = _product("Schneider Electric", "Modicon M340", "*")
+    assert match_product(assets["10.10.30.20"], m340).method == "exact"
+    logix = Product("P1", "Rockwell Automation", "CompactLogix 5370 1769-L33ER", VersionRange.parse("<=32.011"), "")
+    assert vendors_match(assets["10.10.30.30"].vendor, "Rockwell Automation")
+    assert match_product(assets["10.10.30.30"], logix) is not None

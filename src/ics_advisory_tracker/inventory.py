@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -65,6 +66,14 @@ class Asset:
     internet_exposed: bool = False
     owner: str = ""
     extra: dict[str, str] = field(default_factory=dict)
+    alt_models: list[str] = field(default_factory=list)
+
+    @property
+    def models(self) -> list[str]:
+        """Primary model plus any other product names the inventory recorded."""
+        out = [self.model] if self.model else []
+        out += [m for m in self.alt_models if m and m not in out]
+        return out
 
     @property
     def criticality_weight(self) -> float:
@@ -90,40 +99,56 @@ class Asset:
 
     @property
     def purdue_level(self) -> float | None:
-        z = (self.zone or "").strip().lower().replace("level", "").replace("l", "", 1).strip()
-        if "dmz" in (self.zone or "").lower():
+        z = (self.zone or "").strip().lower()
+        if "dmz" in z:
             return 3.5
-        try:
-            return float(z)
-        except ValueError:
-            return None
+        # "1", "L1", "Level 2", "L1 (inferred)", "3.5"
+        m = re.match(r"^(?:level|lvl|l)?\s*(\d+(?:\.\d+)?)\b", z)
+        return float(m.group(1)) if m else None
 
 
-def _key_map(headers: list[str]) -> dict[str, str]:
+def _key_map(headers: list[str]) -> dict[str, list[str]]:
+    """Map each canonical field to every matching column, in alias order.
+
+    Values are taken per row from the first non-empty column, so an export
+    that fills ``model`` for some devices and only ``product_name`` for
+    others still works.
+    """
     lowered = {h.strip().lower().replace(" ", "_").replace("-", "_"): h for h in headers}
-    mapping: dict[str, str] = {}
+    mapping: dict[str, list[str]] = {}
     for canonical, aliases in ALIASES.items():
-        for a in aliases:
-            if a in lowered:
-                mapping[canonical] = lowered[a]
-                break
+        cols = [lowered[a] for a in aliases if a in lowered]
+        if cols:
+            mapping[canonical] = cols
     return mapping
 
 
-def _row_to_asset(row: dict, mapping: dict[str, str], index: int) -> Asset:
-    def get(k: str) -> str:
-        src = mapping.get(k)
-        val = row.get(src) if src else None
-        return "" if val is None else str(val).strip()
+def _cell(val) -> str:
+    if val is None:
+        return ""
+    if isinstance(val, (list, tuple)):
+        return ";".join(str(v) for v in val if v not in (None, ""))
+    return str(val).strip()
 
-    used = set(mapping.values())
-    extra = {k: str(v) for k, v in row.items() if k not in used and v not in (None, "")}
+
+def _row_to_asset(row: dict, mapping: dict[str, list[str]], index: int) -> Asset:
+    def values(k: str) -> list[str]:
+        return [v for v in (_cell(row.get(c)) for c in mapping.get(k, [])) if v]
+
+    def get(k: str) -> str:
+        vals = values(k)
+        return vals[0] if vals else ""
+
+    used = {c for cols in mapping.values() for c in cols}
+    extra = {k: _cell(v) for k, v in row.items() if k not in used and _cell(v)}
     asset_id = get("asset_id") or f"asset-{index:04d}"
+    models = list(dict.fromkeys(values("model")))
     return Asset(
         asset_id=asset_id,
         name=get("name") or asset_id,
         vendor=get("vendor"),
-        model=get("model"),
+        model=models[0] if models else "",
+        alt_models=models[1:],
         part_number=get("part_number"),
         version=get("version"),
         ip=get("ip"),

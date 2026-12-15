@@ -35,3 +35,24 @@ def test_sample_inventory(samples):
     assets = load_inventory(samples / "inventory.csv")
     assert len(assets) == 16
     assert any(a.internet_exposed for a in assets)
+
+
+def test_ot_asset_inventory_export(samples):
+    """The CSV written by github.com/sarnikp/ot-asset-inventory loads as-is."""
+    assets = {a.asset_id: a for a in load_inventory(samples / "ot-asset-inventory-export.csv")}
+    # Rows without any vendor/model identity are skipped
+    assert "10.10.20.10" not in assets
+    plc = assets["10.10.30.10"]
+    assert (plc.vendor, plc.part_number, plc.version) == ("Siemens", "6ES7 315-2EH14-0AB0", "V3.2.6")
+    assert plc.purdue_level == 1.0
+    assert plc.name == "PLC_INTAKE"
+    m340 = assets["10.10.30.20"]
+    assert m340.models == ["BMX P34 2020", "Modicon M340"]
+    assert m340.extra["role"] == "PLC / controller"
+
+
+def test_json_list_values_are_joined(tmp_path):
+    p = tmp_path / "inv.json"
+    p.write_text(json.dumps({"assets": [{"vendor": "Siemens", "model": "X", "protocols_used": ["s7comm", "modbus"]}]}))
+    (a,) = load_inventory(p)
+    assert a.extra["protocols_used"] == "s7comm;modbus"
